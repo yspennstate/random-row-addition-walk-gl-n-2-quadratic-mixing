@@ -1,0 +1,494 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+
+\title[The binary row-addition walk mixes in $O(n^2)$ steps]{The binary row-addition walk on $\mathrm{GL}(n,2)$ mixes in $O(n^2)$ steps}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+Consider the random walk on $\mathrm{GL}(n,2)$ that at each step adds a uniformly chosen row to a different uniformly chosen row. We show that there are absolute constants $C,c>0$ such that, for all large $n$ and from every starting matrix, the squared $L^2$ distance of the density from the uniform density is at most $e^{-cn}$ after $\lceil Cn^2\rceil$ steps. Consequently the total variation mixing time is $O(n^2)$, which improves the bound $O(n^2\log n)$ of Ben-Hamou, and the $L^2$ mixing time is $\Theta(n^2)$; for every $p\in(1,\infty]$ the $L^p$ distance has a cutoff with window $O_p(n)$, at a location of order $n^2$ that we do not identify. The total variation mixing time is therefore between order $n^2/\log n$ and order $n^2$. The proof has two parts. The first is an energy estimate for functions of $k$ columns that are orthogonal to all functions of fewer columns, valid for $k$ up to a small multiple of $n$. The second treats the remaining irreducible representations by induction on $n$, through restriction to copies of $\mathrm{GL}(n-1,2)$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $n\ge3$ and $G=G_n=\mathrm{GL}(n,2)$. For distinct $a,b\in\{1,\dots,n\}$ let $T_{ab}=I+E_{ba}$, so that $T_{ab}x$ is obtained from $x$ by adding row $a$ (the donor) to row $b$ (the recipient) modulo $2$. The binary row-addition walk moves from $x$ to $T_{ab}x$ with $(a,b)$ uniform among the $n(n-1)$ ordered pairs:
+\[
+ P(x,T_{ab}x)=\frac1{n(n-1)}\qquad(a\ne b).
+\]
+Each $T_{ab}$ is an involution, so $P$ is symmetric; the $T_{ab}$ generate $\mathrm{SL}(n,2)=G$, so the uniform measure $\pi$ is the unique stationary law. For $1\le p\le\infty$ and $x\in G$ let $d_p(x,t)=\|P^t(x,\cdot)/\pi-1\|_{L^p(\pi)}$ and $d_{\mathrm{TV}}(x,t)=\frac12d_1(x,t)$. Right multiplication by a fixed matrix commutes with the walk, so these quantities do not depend on $x$; we write $d_p(t)$ and $d_{\mathrm{TV}}(t)$. The mixing times are $t_{\mathrm{mix}}(\varepsilon)=\min\{t:d_{\mathrm{TV}}(t)\le\varepsilon\}$ and $t_p(\varepsilon)=\min\{t:d_p(t)\le\varepsilon\}$.
+
+Levin and Peres asked for the correct exponent of the mixing time of this chain~\cite[Chapter~26, Section~26.3, Question~9, p.~361]{LP17}. Since $n^2/\log n\lesssim t_{\mathrm{mix}}\lesssim n^2\log n$ by~\cite{Chr14,BH25}, the exponent in this question is $2$; what remains is the power of $\log n$. Levin and Peres recorded the lower bound $cn^2/\log n$ from the degree $n(n-1)$ and the size $2^{(1+o(1))n^2}$ of the group, the upper bound $O(n^4)$ of Diaconis and Saloff-Coste~\cite{DSC96}, and the bound $O(n^3)$ that follows from Kassabov's estimate~\cite{Kas05} that the relaxation time is of order $n$ (Ben-Hamou derives from~\cite[Section~3.2]{Kas05} the Poincar\'e inequality $\Var_\pi(f)\le4(31\sqrt n+700)^2\mathcal E_P(f,f)$, where $\mathcal E_P$ is the Dirichlet form of $P$~\cite[Section~3]{BH25}). Ben-Hamou proved that the logarithmic Sobolev constant is $O(n^2)$ and deduced $t_2(\varepsilon)\le An^2\log n+Bn\log(1/\varepsilon)$ with absolute constants $A,B$~\cite[Theorem~1 and Proposition~2]{BH25}; she asked whether a lower bound $\Omega(n^2\log n)$ holds~\cite[Section~2]{BH25}. Christofides showed that, for each fixed $\alpha\in(0,1)$, at most $(1-o(1))n^2/\log_qn$ elementary row operations reduce at most a proportion $\alpha$ of $\mathrm{GL}(n,q)$ to the identity~\cite[Theorem~1.1]{Chr14} (the operations counted include row interchanges and scalings, so the bound applies a fortiori to row additions), improving by a factor of two the corresponding bound of Andr\'en, Hellstr\"om and Markstr\"om~\cite{AHM07}; this gives $t_{\mathrm{mix}}(\varepsilon)\ge(1-o(1))n^2/\log_2n$ for fixed $\varepsilon$ (Corollary~\ref{cor:main}). Pillai and Smith, who proved that $k$ columns of the half-lazy walk mix in $O(nk\log n)$ steps~\cite[Theorem~1.1]{PS26}, write of the bound $O(n^2\log n)$ for the full walk that it ``is conjectured to be optimal''~\cite[Section~1]{PS26}.
+
+\begin{theorem}\label{thm:main}
+There are absolute constants $C,c>0$ and $n_0$ such that for all $n\ge n_0$, all $x\in\mathrm{GL}(n,2)$ and all integers $t\ge Cn^2$,
+\[
+ \Big\|\frac{P^t(x,\cdot)}{\pi}-1\Big\|_{L^2(\pi)}^2\le e^{-cn}.
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:main}
+\begin{enumerate}
+\item[(a)] For $n\ge n_0$ and $t\ge Cn^2$, $d_{\mathrm{TV}}(t)\le\frac12e^{-cn/2}$. In particular, for each $\varepsilon\in(0,1)$, $t_{\mathrm{mix}}(\varepsilon)\le\lceil Cn^2\rceil$ for all large $n$.
+\item[(b)] For each $\varepsilon>0$ and $\eta\in(0,\frac12\log2)$, $(\frac12\log2-\eta)n^2\le t_2(\varepsilon)\le\lceil Cn^2\rceil$ for all large $n$.
+\item[(c)] For each $\varepsilon\in(0,1)$ and $\eta>0$, $(1-\eta)n^2/\log_2n\le t_{\mathrm{mix}}(\varepsilon)\le\lceil Cn^2\rceil$ for all large $n$.
+\end{enumerate}
+\end{corollary}
+
+\begin{corollary}\label{cor:cutoff}
+Let $1<p\le\infty$. For each $\varepsilon>0$ and $\eta\in(0,(1-\frac1p)\log2)$, $((1-\frac1p)\log2-\eta)n^2\le t_p(\varepsilon)\le2\lceil Cn^2\rceil$ for all large $n$. For $0<\varepsilon'<\varepsilon$ and $n\ge n_0$,
+\[
+ t_p(\varepsilon')-t_p(\varepsilon)\le
+ \begin{cases}
+ \big\lceil 3n\log(2\varepsilon/\varepsilon')/\theta_p\big\rceil, & 1<p<\infty,\ \theta_p=\min(2/p,\,2-2/p),\\[2pt]
+ 2\big\lceil \tfrac32n\log(\varepsilon/\varepsilon')\big\rceil+1, & p=\infty.
+ \end{cases}
+\]
+In particular the walk has cutoff in $L^p$ with window $O_p(n)$.
+\end{corollary}
+
+\subsection*{Contributions}
+Before this paper the best upper bound on both $t_{\mathrm{mix}}$ and $t_2$ was $O(n^2\log n)$~\cite[Theorem~1]{BH25}, and the best lower bound on $t_{\mathrm{mix}}$ was $(1-o(1))n^2/\log_2n$~\cite[Theorem~1.1]{Chr14}. Theorem~\ref{thm:main} removes the logarithm from the upper bound in total variation and in $L^2$, and with the elementary lower bound of Corollary~\ref{cor:main}(b) it determines the order $n^2$ of the $L^2$ mixing time; it answers Ben-Hamou's question in the negative and shows that the bound $O(n^2\log n)$ is not optimal, contrary to the conjecture recorded by Pillai and Smith. Corollary~\ref{cor:cutoff} (cutoff in $L^p$ for $p>1$, without the location) is new for this walk; given Theorem~\ref{thm:main}, the spectral bound of Remark~\ref{rem:relax} and the lower bound of Corollary~\ref{cor:main}(b), it is an instance of the criterion of Chen and Saloff-Coste~\cite[Theorems~3.3, 4.3 and~5.4, Remark~3.9]{CSC08}. Proposition~\ref{prop:energy} (the energy of functions that need $k$ columns) and Lemma~\ref{lem:restriction} (restriction lowers the level by at most two) are the new ingredients; the relaxation time $O(n)$ of Kassabov~\cite{Kas05} follows from them for large $n$ (Remark~\ref{rem:relax}), but is not used. The ratio between the known upper and lower bounds on $t_{\mathrm{mix}}$ thus drops from order $\log^2n$ to order $\log n$; the order of $t_{\mathrm{mix}}$ remains open between $n^2/\log n$ and $n^2$.
+
+\subsection*{Method}
+A function on $G$ that depends only on the first $k$ columns is a function on the set $F_k$ of full-rank $n\times k$ arrays, and the walk acts on $F_k$ by the same row additions. Call an irreducible representation $\rho$ of $G$ of level $j$ if $j$ is the least integer with $\rho\subset L^2(F_j)$. This is the \emph{true level} of Guralnick, Larsen and Tiep~\cite[Definition~3.2]{GLT20} and the \emph{strict tensor rank} of Gurevich and Howe~\cite[Definition~1.2.2]{GH21} (Lemma~\ref{lem:level}); for $q=2$ and $n\ge3$ these coincide with their level and tensor rank, because $\mathrm{GL}(n,2)$ is perfect. The trace of $P^{2t}$ is controlled level by level. For levels $k\le\delta n$ we prove that functions on $F_k$ orthogonal to all functions of fewer than $k$ independent parity columns have energy at least $\frac k3$ times their squared norm (Proposition~\ref{prop:energy}). The proof localizes, by a discrete form of the IMS localization formula~\cite[Chapter~3]{CFKS87}, according to the Hamming weights of the parity columns; it uses the Schur test on layers of a weight, Hoeffding's inequality~\cite{Hoe63} for the weights of parity columns, and a count of subspaces by the Gaussian binomial coefficients. Levels above $\delta n$ are handled by induction on $n$: the walk is the average of the walks on the $n$ copies of $\mathrm{GL}(n-1,2)$ fixing a coordinate, and by Frobenius reciprocity a constituent of a restricted representation of level $j$ forces level at most $j+2$ (Lemma~\ref{lem:restriction}). The negative spectrum is bounded by $-23/25$ by the odd-cycle argument~\cite{DS91,DSC93,DSC93b} applied to the relation $(T_{ij}T_{jk})^2=T_{ik}$, which holds for row additions over $\mathbb F_2$ (Lemma~\ref{lem:negative}). Level and tensor rank were introduced to bound character ratios~\cite{GLT20,GH21}; here we use them for a generating set that is not a union of conjugacy classes.
+
+\subsection*{Related walks}
+Ben-Hamou and Peres proved cutoff at $\frac32n\log n$ for the projection on one column~\cite{BHP18}. Hildebrand studied the walk on $\mathrm{SL}_n(\mathbb F_q)$ driven by the uniform measure on all transvections, a conjugacy class, and showed that it is close to uniform after $n+c$ steps and far from uniform after $n-c$ steps~\cite{Hil92}; Wang showed that the logarithmic Sobolev constant of that walk for $q=2$ is $n^2\log2+O(1)$~\cite{Wan26}. Ben-Hamou and Overgaard bounded the mixing time of the analogous walk on $\mathrm{SL}_n(\mathbb Z_p)$ by $O(n^2p^2(\log n+\log\log p))$~\cite{BHO26}, and Braverman, Jain and Newman determined the mixing time of the marginals of entry sets for transvection walks over large fields~\cite{BJN26}. The three preprints~\cite{Wan26,BHO26,BJN26} cite $O(n^2\log n)$ as the bound for the walk studied here.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout, $\mathbb F_2^n$ is the space of columns, $|u|$ is the Hamming weight of $u\in\mathbb F_2^n$, and $\log$ is the natural logarithm. For $1\le k\le n$ let $M_{n\times k}$ be the set of all binary $n\times k$ arrays and $F_k\subset M_{n\times k}$ the set of arrays of rank $k$ ($k$-frames); $F_0$ is a point. The maps $T_{ab}$ act on $M_{n\times k}$ by left multiplication, preserve rank, and commute with right multiplication by $\mathrm{GL}(k,2)$. On functions $f:M_{n\times k}\to\mathbb C$ we use the counting inner product $\langle f,g\rangle=\sum_X\overline{f(X)}g(X)$ and set
+\begin{equation}\label{eq:energy}
+ \mathcal E(f)=\frac1{2(n-1)}\sum_{X\in M_{n\times k}}\sum_{a\ne b}|f(X)-f(T_{ab}X)|^2 .
+\end{equation}
+If $P_k$ is the walk on $F_k$ ($P_kf(X)=\frac1{n(n-1)}\sum_{a\ne b}f(T_{ab}X)$) and $H=n(I-P_k)$, then $\langle f,Hf\rangle=\mathcal E(f)$ for $f$ on $F_k$, extended by zero to $M_{n\times k}$; since no move connects $F_k$ to its complement, extension by zero changes neither norms nor energies. Each ordered pair contributes rate $1/(n-1)$, so the total rate out of every array is $n$. For $k=n$, $F_n=G$ and $P_n=P$.
+
+A set $\Sigma$ of triples $(X,a,b)$ is \emph{closed} if $(X,a,b)\in\Sigma$ implies $(T_{ab}X,a,b)\in\Sigma$. Write $\mathcal E_\Sigma(f)$ for the sum~\eqref{eq:energy} restricted to $\Sigma$. If $\Sigma$ is closed, then
+\begin{equation}\label{eq:closed}
+ \mathcal E_\Sigma(f)=\sum_XD_\Sigma(X)|f(X)|^2-\sum_{X,Y}A_\Sigma(X,Y)\overline{f(X)}f(Y),
+\end{equation}
+where $D_\Sigma(X)=\#\{(a,b):(X,a,b)\in\Sigma\}/(n-1)$ and $A_\Sigma(X,Y)=\#\{(a,b):(X,a,b)\in\Sigma,\,T_{ab}X=Y\}/(n-1)$; the matrix $A_\Sigma$ is symmetric because $(X,a,b)\mapsto(T_{ab}X,a,b)$ is an involution of $\Sigma$. Moreover $\mathcal E=\mathcal E_\Sigma+\mathcal E_{\Sigma^c}$ and both terms are nonnegative.
+
+\begin{lemma}[Localization]\label{lem:ims}
+Let $\varphi_1,\dots,\varphi_m$ be real functions on $M_{n\times k}$ with $\sum_i\varphi_i^2\equiv1$, and suppose that $\sum_i(\varphi_i(X)-\varphi_i(T_{ab}X))^2\le\kappa$ for all $X$ and $a\ne b$. Then for every $f$,
+\[
+ \mathcal E(f)\ge\sum_{i=1}^m\mathcal E(\varphi_if)-\frac{n\kappa}2\|f\|^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+For $Y=T_{ab}X$, expanding and using $\sum_i\varphi_i(X)\varphi_i(Y)=1-\frac12\sum_i(\varphi_i(X)-\varphi_i(Y))^2$ gives
+\[
+ \sum_i|\varphi_i(X)f(X)-\varphi_i(Y)f(Y)|^2=|f(X)-f(Y)|^2+\mathrm{Re}\big(\overline{f(X)}f(Y)\big)\sum_i(\varphi_i(X)-\varphi_i(Y))^2 .
+\]
+Sum over $X$ and $a\ne b$ and divide by $2(n-1)$. The error term is at most $\frac{\kappa}{2(n-1)}\sum_X\sum_{a\ne b}\frac12(|f(X)|^2+|f(T_{ab}X)|^2)=\frac{n\kappa}{2}\|f\|^2$, since $X\mapsto T_{ab}X$ is a bijection.
+\end{proof}
+
+This is the discrete analogue of the IMS localization formula~\cite[Chapter~3]{CFKS87}.
+
+\begin{lemma}[Layers]\label{lem:layers}
+Let $A$ be a symmetric matrix with nonnegative entries indexed by a finite set $\Omega=\bigsqcup_{h\ge0}\Omega_h$, with $A(x,y)=0$ unless $x,y$ lie in the same or in consecutive layers. Suppose that every $x\in\Omega_h$ satisfies $\sum_{y\in\Omega_h}A(x,y)\le w_h$ and $\sum_{y\in\Omega_{h+1}}A(x,y)\le u_h$, and every $y\in\Omega_{h+1}$ satisfies $\sum_{x\in\Omega_h}A(x,y)\le d_{h+1}$. Put $\tau_h=\sqrt{u_hd_{h+1}}$ and $\tau_{-1}=0$. Then, with $g_h=g\mathbf 1_{\Omega_h}$,
+\[
+ |\langle g,Ag\rangle|\le\sum_h(w_h+\tau_h+\tau_{h-1})\|g_h\|^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+By the Schur test, a nonnegative matrix with row sums at most $R$ and column sums at most $R'$ has norm at most $\sqrt{RR'}$. Hence the block of $A$ from $\Omega_{h+1}$ to $\Omega_h$ has norm at most $\tau_h$, and the diagonal block on $\Omega_h$ (symmetric) has norm at most $w_h$. Expanding $\langle g,Ag\rangle$ in blocks and using $2\|g_h\|\|g_{h+1}\|\le\|g_h\|^2+\|g_{h+1}\|^2$ gives the claim.
+\end{proof}
+
+\section{Functions that need $k$ columns}\label{sec:energy}
+
+For $\alpha\in\mathbb F_2^k$ and $X\in M_{n\times k}$ the \emph{parity column} $X\alpha\in\mathbb F_2^n$ is the sum of the columns of $X$ selected by $\alpha$, and $h_\alpha(X)=|X\alpha|$. For a subspace $U\subseteq\mathbb F_2^k$ with basis $u_1,\dots,u_j$ let $\mathcal W_U$ be the space of functions on $F_k$ of the form $X\mapsto\phi(Xu_1,\dots,Xu_j)$; it does not depend on the basis. Let $\mathcal W_{<k}=\sum_{U\ne\mathbb F_2^k}\mathcal W_U$ and let $V_k$ be the orthogonal complement of $\mathcal W_{<k}$ in $L^2(F_k)$. Since $T_{ab}$ acts on the left, $P_k$ maps $\mathcal W_U$ to itself; hence $\mathcal W_{<k}$ and $V_k$ are $P_k$-invariant.
+
+\begin{proposition}\label{prop:energy}
+There are absolute constants $\delta\in(0,\frac12]$ and $N$ such that for all $n\ge N$, all $1\le k\le\delta n$ and all $f\in V_k$,
+\begin{equation}\label{eq:energybound}
+ \mathcal E(f)\ge\frac k3\|f\|^2 .
+\end{equation}
+\end{proposition}
+
+Since $\mathcal E$ and $V_k$ are invariant under complex conjugation, it suffices to treat real $f$. We fix
+\[
+ \varepsilon=10^{-3},\qquad\delta=\varepsilon^3/16,\qquad c_\varepsilon=\varepsilon^3/8,
+\]
+and write $h(x)=-x\log x-(1-x)\log(1-x)$. These satisfy
+\begin{equation}\label{eq:params}
+ 6\varepsilon<\tfrac12,\quad 1-4\varepsilon-4\sqrt\varepsilon>\tfrac12,\quad 1-12\varepsilon>\tfrac12,\quad \delta+\frac{64\delta^2}{\varepsilon^2}<c_\varepsilon,\quad h(\delta)+3\delta\log2<\frac{\varepsilon^2}2,\quad \frac{4\delta}\varepsilon<1 .
+\end{equation}
+``For large $n$'' below means $n\ge N$ for a threshold $N$ depending only on these fixed numbers. Fix $n$ large, $1\le k\le\delta n$ and a real $f\in V_k$, extended by zero to $M_{n\times k}$.
+
+\begin{remark}\label{rem:params}
+The inequalities~\eqref{eq:params} are checked by \texttt{code/constants.py} in exact rational arithmetic, using the elementary bounds $e^{24}>2.6\cdot10^{10}$, $\log2<1$ and $h(x)\le x(\log(1/x)+1)$ recorded in its comments, with output in \texttt{data/constants.txt}; for instance $h(\delta)+3\delta\log2<1.75\cdot10^{-9}<\varepsilon^2/2=5\cdot10^{-7}$ and $1-4\varepsilon-4\sqrt\varepsilon\approx0.8695$.
+\end{remark}
+
+\subsection{Small and balanced parities}
+Let $d(u)=\min(u,|u-\frac12|)$ for $u\in[0,1]$ and $M(X)=\max_{\alpha\ne0}d(h_\alpha(X)/n)$. A move $T_{ab}$ changes only row $b$, so it changes each $h_\alpha$ by at most one; as $d$ is $1$-Lipschitz, $M$ changes by at most $1/n$. Let $\theta(M)=0$ for $M\le\varepsilon$, $\theta(M)=\frac\pi2$ for $M\ge2\varepsilon$, linear in between, and put $\mathsf a=\sin\theta(M)$, $\mathsf b=\cos\theta(M)$.
+
+Where $\mathsf b>0$ we have $M<2\varepsilon$, so every nonzero $\alpha$ is \emph{small} ($h_\alpha<2\varepsilon n$) or \emph{balanced} ($|h_\alpha-\frac n2|<2\varepsilon n$). The set $D(X)$ consisting of $0$ and the small $\alpha$ is a linear subspace: if $\alpha,\beta$ are small then $h_{\alpha+\beta}<4\varepsilon n<\frac n2-2\varepsilon n$ by~\eqref{eq:params}, so $\alpha+\beta$ is not balanced. For a subspace $D\subseteq\mathbb F_2^k$ let $\mathsf b_D=\mathsf b\,\mathbf 1_{\{\mathsf b>0,\,D(X)=D\}}$. If $\mathsf b(X)>0$ and $\mathsf b(T_{ab}X)>0$ then $D(X)=D(T_{ab}X)$, because a weight below $2\varepsilon n$ cannot move above $\frac n2-2\varepsilon n$ in one step when $n$ is large. Consequently, for every edge, the family $\{\mathsf a\}\cup\{\mathsf b_D\}_D$ satisfies $\sum(\Delta\varphi)^2=|e^{i\theta(X)}-e^{i\theta(T_{ab}X)}|^2\le(\pi/(2\varepsilon n))^2$ (if one endpoint has $\mathsf b=0$, all of its $\mathsf b_D$ vanish and the sum over $D$ is $\mathsf b(X)^2$). As $\mathsf a^2+\sum_D\mathsf b_D^2=1$, Lemma~\ref{lem:ims} gives
+\begin{equation}\label{eq:split}
+ \mathcal E(f)\ge\mathcal E(\mathsf af)+\sum_D\mathcal E(\mathsf b_Df)-\frac{\pi^2}{8\varepsilon^2n}\|f\|^2,\qquad \|f\|^2=\|\mathsf af\|^2+\sum_D\|\mathsf b_Df\|^2 .
+\end{equation}
+
+\subsection{The piece with a parity of intermediate weight}
+Fix $\alpha\ne0$ and let $u=X\alpha$. The move $T_{ab}$ changes $u$ if and only if $u_a=1$, and this condition is not changed by $T_{ab}$. Let $\Sigma_\alpha=\{(X,a,b):(X\alpha)_a=1\}$, a closed set. In~\eqref{eq:closed}, $D_{\Sigma_\alpha}(X)=h_\alpha(X)$ and $A_{\Sigma_\alpha}$ connects the layer $|u|=h$ only to $|u|=h\pm1$: from a point with $|u|=h$ there are $h(n-h)$ moves up and from a point with $|u|=h+1$ there are $(h+1)h$ moves down. Lemma~\ref{lem:layers} with $w_h=0$ gives, for every $g$,
+\begin{equation}\label{eq:vh}
+ \mathcal E(g)\ge\mathcal E_{\Sigma_\alpha}(g)\ge\sum_hv(h)\|g\mathbf 1_{\{h_\alpha=h\}}\|^2,\quad v(h)=h-t_h-t_{h-1},\quad t_h=\frac{h\sqrt{(h+1)(n-h)}}{n-1},
+\end{equation}
+with $t_{-1}=0$. Since $(h+1)(n-h)\le(n+1)^2/4$, $t_h+t_{h-1}\le h\frac{n+1}{n-1}\le2h$, so $v(h)\ge-h\ge-n$. If $p=h/n$ satisfies $d(p)\ge\varepsilon/2$, then using $(h+1)(n-h+1)=h(n-h)+n+1$ and $2\sqrt{p(1-p)}=\sqrt{1-(2p-1)^2}\le1-2(p-\frac12)^2\le1-\frac{\varepsilon^2}2$,
+\[
+ \frac{t_h+t_{h-1}}h\le\frac{2\sqrt{(h+1)(n-h+1)}}{n-1}\le\Big(1-\frac{\varepsilon^2}2\Big)\frac n{n-1}+\frac{2\sqrt{n+1}}{n-1},
+\]
+so for large $n$, $v(h)\ge h\varepsilon^2/4\ge c_\varepsilon n$ (as $h\ge\varepsilon n/2$).
+
+Let $g=\mathsf af$, which vanishes unless $M>\varepsilon$. Put $L=\frac4\varepsilon(k+10\log n)$ and, for $\alpha\ne0$,
+\[
+ w_\alpha=\frac{\exp(L\,d(h_\alpha/n))}{\sum_{\beta\ne0}\exp(L\,d(h_\beta/n))},\qquad\psi_\alpha=\sqrt{w_\alpha}.
+\]
+Across a move each exponent changes by at most $L/n$, so $w_\alpha(T_{ab}X)/w_\alpha(X)\in[e^{-2L/n},e^{2L/n}]$ and $|\psi_\alpha(T_{ab}X)-\psi_\alpha(X)|\le(e^{L/n}-1)\psi_\alpha(X)$; summing, $\kappa\le(e^{L/n}-1)^2\le4L^2/n^2$, because $L/n\le\frac4\varepsilon(\delta+\frac{10\log n}n)\le1$ for large $n$ by~\eqref{eq:params}. At a point with $M>\varepsilon$ the denominator is at least $e^{L\varepsilon}$, so the total weight of the $\alpha$ with $d(h_\alpha/n)<\varepsilon/2$ is at most $2^ke^{-L\varepsilon/2}=2^ke^{-2k}n^{-20}\le n^{-20}$. Applying Lemma~\ref{lem:ims} with the $\psi_\alpha$, then~\eqref{eq:vh} to each $\psi_\alpha g$ with $v\ge c_\varepsilon n$ on the layers with $d(h/n)\ge\varepsilon/2$ and $v\ge-n$ on the others,
+\[
+ \mathcal E(\mathsf af)\ge\Big(c_\varepsilon n-(1+c_\varepsilon)n^{-19}-\frac{2L^2}n\Big)\|\mathsf af\|^2 .
+\]
+Since $L^2\le\frac{16}{\varepsilon^2}(2\delta^2n^2+200\log^2n)$, the bracket is at least $(c_\varepsilon-\frac{64\delta^2}{\varepsilon^2})n-o(n)\ge\delta n\ge k$ for large $n$, by~\eqref{eq:params}. Hence
+\begin{equation}\label{eq:bad}
+ \mathcal E(\mathsf af)\ge k\|\mathsf af\|^2 .
+\end{equation}
+
+\subsection{The energy within a class of small parities}
+Fix a subspace $D\subseteq\mathbb F_2^k$ of dimension $r$ and put $d_0=k-r$ and $g=\mathsf b_Df$. Fix $Q_D\in\mathrm{GL}(k,2)$ whose first $r$ columns form a basis of $D$, and write $XQ_D=(A,Z)$ with $A\in M_{n\times r}$ and $Z\in M_{n\times d_0}$. The map $X\mapsto XQ_D$ is a bijection of $M_{n\times k}$ that commutes with every $T_{ab}$, so we compute energies and norms in the coordinates $(A,Z)$. Let $s(A)$ be the number of nonzero rows of $A$. On the support of $g$, $A$ has rank $r$, so $s\ge r$; and $|A\beta|<2\varepsilon n$ for all $\beta\ne0$, while $\sum_{\beta\in\mathbb F_2^r}|A\beta|=s\,2^{r-1}$, so $s\le4\varepsilon n$.
+
+Split the moves into the closed sets $\Sigma_1=\{(X,a,b):A_a\ne0\}$ and $\Sigma_2=\{(X,a,b):A_a=0\}$, where $A_a$ is row $a$ of $A$ (unchanged by $T_{ab}$).
+
+\emph{Horizontal part.} Every move in $\Sigma_1$ changes $A$, so $D_{\Sigma_1}=s$. With layers given by $s$, a move in $\Sigma_1$ from a point of layer $s$ goes up when $A_b=0$ ($s(n-s)$ moves), down when $A_b=A_a$ (at most $s(s-1)$ moves), and stays in the layer otherwise (at most $s(s-1)$ moves, since $A_b\ne0$); a point of layer $s+1$ has at most $(s+1)s$ moves down. Lemma~\ref{lem:layers} gives $\mathcal E_{\Sigma_1}(g)\ge\sum_s\big(s-\frac{s(s-1)}{n-1}-t_s-t_{s-1}\big)\|g\mathbf 1_{\{s(A)=s\}}\|^2$. For $1\le s\le4\varepsilon n$, $\frac{s-1}{n-1}\le\frac{4\varepsilon n}{n-1}$ and $\frac{t_s+t_{s-1}}s\le\frac{2\sqrt{(4\varepsilon n+1)(n+1)}}{n-1}$, so the coefficient is at least $s(1-4\varepsilon-4\sqrt\varepsilon-o(1))\ge s/2$ by~\eqref{eq:params}. As $s\ge r$ on the support,
+\begin{equation}\label{eq:horizontal}
+ \mathcal E_{\Sigma_1}(g)\ge\frac r2\|g\|^2 .
+\end{equation}
+
+\emph{Vertical part.} A move $(X,a,b)\in\Sigma_2$ fixes $A$ and replaces $Z_b$ by $Z_b+Z_a$. Fix $b$, $A$ and the rows $Z_c$, $c\ne b$; on this fiber $g$ is a function $\phi$ of $z=Z_b\in\mathbb F_2^{d_0}$, the eligible donors are $S_b=\{a\ne b:A_a=0\}$, and both $S_b$ and the rows $Z_a$, $a\in S_b$, are constant on the fiber. The moves into $b$ contribute $\frac1{2(n-1)}\sum_z\sum_{a\in S_b}(\phi(z)-\phi(z+Z_a))^2$, which is diagonal in the characters $\chi_\gamma(z)=(-1)^{\gamma\cdot z}$ with eigenvalue
+\[
+ \lambda_\gamma=\frac1{n-1}\sum_{a\in S_b}\big(1-(-1)^{\gamma\cdot Z_a}\big)=\frac{|S_b|-\sum_{a\in S_b}(-1)^{\gamma\cdot Z_a}}{n-1}.
+\]
+Suppose the fiber contains a point $X$ of the support of $g$, and let $\gamma\ne0$. The coefficient $\alpha=Q_D(0,\gamma)$ is not in $D=D(X)$, so $X\alpha=Z\gamma$ is balanced: $|\sum_{c=1}^n(-1)^{\gamma\cdot Z_c}|=|n-2|Z\gamma||<4\varepsilon n$. Removing the at most $s+1$ indices outside $S_b$ gives $|\sum_{a\in S_b}(-1)^{\gamma\cdot Z_a}|\le4\varepsilon n+s+1$, and $|S_b|\ge n-1-s$; hence $\lambda_\gamma\ge1-\frac{12\varepsilon n+1}{n-1}\ge\frac12$. Thus on such fibers the form is at least $\frac12\sum_z(\phi(z)-\bar\phi)^2$, where $\bar\phi$ is the average over $z$; on the other fibers both sides vanish. For fixed $A$ write $g_A=g(A,\cdot)$, a function on $M_{n\times d_0}$, and expand it in the characters $\chi_\Gamma(Z)=(-1)^{\sum_c\gamma_c\cdot Z_c}$, $\Gamma=(\gamma_1,\dots,\gamma_n)$. Summing over $b$ the forms $\sum_z(\phi(z)-\bar\phi)^2$, one for each recipient $b$ and each fiber, multiplies the squared coefficient of $\chi_\Gamma$ by the \emph{row degree} $\#\{c:\gamma_c\ne0\}$. Let $E_A$ be the orthogonal projection onto the span of the characters of row degree less than $d_0$ (so $E_A=0$ if $d_0=0$); it does not depend on $A$, but we keep the index to record the fiber. Then $\mathcal E_{\Sigma_2}(g)\ge\frac{d_0}2\sum_A(\|g_A\|^2-\|E_Ag_A\|^2)$. With~\eqref{eq:horizontal},
+\begin{equation}\label{eq:good}
+ \mathcal E(\mathsf b_Df)\ge\frac k2\|\mathsf b_Df\|^2-\frac k2\sum_A\|E_A(\mathsf b_Df)_A\|^2 .
+\end{equation}
+
+\subsection{Orthogonality and leakage}
+Write $f_A(Z)=f((A,Z)Q_D^{-1})$.
+
+\emph{Fiber orthogonality: $E_Af_A=0$ for every $A$.} Let $\chi_\Gamma$ have row degree $j<d_0$ and let $\Gamma_0$ be the span of the nonzero $\gamma_c$, of dimension at most $j$. Write $XQ_D=(A(X),Z(X))$. Since $\sum_c\gamma_c\cdot Z_c=\sum_c(Z\gamma_c)_c$, the function $X\mapsto\mathbf 1\{A(X)=A\}\chi_\Gamma(Z(X))$ on $F_k$ depends only on the parity columns $X\alpha$ for $\alpha$ in $U=\{Q_D(\beta,\gamma):\beta\in\mathbb F_2^r,\ \gamma\in\Gamma_0\}$, of dimension at most $r+j<k$. It lies in $\mathcal W_U\subseteq\mathcal W_{<k}$, so it is orthogonal to $f$; this is the statement.
+
+\emph{Where $\mathsf b_D$ is not constant on a fiber.} Call $A$ \emph{acceptable} if it has rank $r$ and $|A\beta|<2\varepsilon n$ for all $\beta\ne0$; if $A$ is not acceptable then $(\mathsf b_Df)_A=0$. For acceptable $A$ let $\mathsf b_0(A)=\cos\theta(m_A)$ with $m_A=\max_{\beta\ne0}|A\beta|/n$ ($m_A=0$ if $r=0$). If every $\alpha\notin D$ satisfies $|h_\alpha-\frac n2|\le\varepsilon n$, then $\mathsf b_D(X)=\mathsf b_0(A)$. Indeed then $h_\alpha>2\varepsilon n$ for $\alpha\notin D$, so $D(X)=D$ whenever $\mathsf b(X)>0$, and $d(h_\alpha/n)\le\varepsilon$ for $\alpha\notin D$. If $m_A\ge\varepsilon$ then $M(X)=m_A$ and $\mathsf b_D(X)=\mathsf b(X)=\mathsf b_0(A)$ (both sides vanish if $\mathsf b(X)=0$); if $m_A<\varepsilon$ then $M(X)\le\varepsilon$ and $\mathsf b_D(X)=1=\mathsf b_0(A)$. Therefore
+\[
+ E_A(\mathsf b_Df)_A=\mathsf b_0(A)E_Af_A+E_A\big[(\mathsf b_D-\mathsf b_0(A))f_A\big]=E_A\big[(\mathsf b_D-\mathsf b_0(A))f_A\big],
+\]
+and $|\mathsf b_D-\mathsf b_0(A)|\le1$ with support in the set where some $\alpha\notin D$ has $|h_\alpha-\frac n2|>\varepsilon n$.
+
+Call $\alpha\ne0$ \emph{atypical} at $X$ if $|h_\alpha(X)-\frac n2|>\varepsilon n$, and let $T(X)$ be the span of the atypical coefficients. For acceptable $A$, every nonzero element of $D$ is atypical, so $D\subseteq T(X)$, and the support just described is contained in $\bigcup_{m\ge1}\mathcal S_m$, $\mathcal S_m=\{\dim T(X)=r+m\}$.
+
+\emph{Restriction to $\mathcal S_m$.} Fix acceptable $A$ and $m\ge1$. On $\mathcal S_m$ there are atypical $\alpha_1,\dots,\alpha_m$, independent modulo $D$; write $\alpha_i=Q_D(\beta_i,\gamma_i)$, so $\gamma_1,\dots,\gamma_m$ are independent and $X\alpha_i=A\beta_i+Z\gamma_i$. There are at most $2^{km}$ choices of the $\alpha_i$. Fix one choice, complete $\gamma_1,\dots,\gamma_m$ to a basis of $\mathbb F_2^{d_0}$, and change coordinates $Z\mapsto(Y,W)$, where $Y=(Z\gamma_1,\dots,Z\gamma_m)$; this is a bijection of $M_{n\times d_0}$ under which the uniform law of $Z$ becomes uniform on $(Y,W)$. A rowwise change of basis maps characters of row degree $j$ to characters of row degree $j$, so every character in the range of $E_A$ has the form $\prod_{l=1}^m(-1)^{\sigma_l\cdot Y_l}\,\psi(W)$ with $|\sigma_l|<k$ for each column $Y_l$ of $Y$. Every $u$ in the range of $E_A$ is therefore $\sum_\psi u_\psi(Y)\psi(W)$ with each $u_\psi$ in the span $\mathcal R$ of the products $\prod_l(-1)^{\sigma_l\cdot Y_l}$ with $|\sigma_l|\le k$, of dimension at most $B_{n,k}^m$, $B_{n,k}=\sum_{i\le k}\binom ni$. The event $\mathcal A$ that all $A\beta_i+Y_i$ are atypical depends only on $Y$, and under the uniform law the $A\beta_i+Y_i$ are independent and uniform, so by Hoeffding's inequality~\cite{Hoe63} $\Pb(\mathcal A)\le(2e^{-2\varepsilon^2n})^m$. For $v\in\mathcal R$, expanding $v$ in the orthonormal basis $2^{-nm/2}\prod_l(-1)^{\sigma_l\cdot Y_l}$ and applying the Cauchy--Schwarz inequality pointwise gives $|v(Y)|^2\le\|v\|^2\dim\mathcal R\,2^{-nm}$, hence $\|\mathbf 1_{\mathcal A}v\|^2\le\dim\mathcal R\,\Pb(\mathcal A)\|v\|^2$. By Parseval in $W$ the same bound holds for $u$. Summing over the choices,
+\[
+ \|\mathbf 1_{\mathcal S_m}u\|^2\le\big[2^{k+1}B_{n,k}e^{-2\varepsilon^2n}\big]^m\|u\|^2\le e^{-\varepsilon^2nm}\|u\|^2,
+\]
+because $\log(2^{k+1}B_{n,k})\le(k+1)\log2+nh(k/n)\le n(\delta\log2+h(\delta))+\log2\le\varepsilon^2n$ for large $n$ by~\eqref{eq:params}. By duality, $\|E_A\mathbf 1_{\mathcal S_m}v\|\le\varpi_m\|\mathbf 1_{\mathcal S_m}v\|$ for all $v$, with $\varpi_m=e^{-\varepsilon^2nm/2}$.
+
+\emph{Summation.} By the triangle inequality and the Cauchy--Schwarz inequality with $\sum_m\varpi_m\le1$,
+\[
+ \|E_A(\mathsf b_Df)_A\|^2\le\Big(\sum_{m\ge1}\varpi_m\|\mathbf 1_{\mathcal S_m}f_A\|\Big)^2\le\sum_{m\ge1}\varpi_m\|\mathbf 1_{\mathcal S_m}f_A\|^2 .
+\]
+Sum over acceptable $A$ and over $D$. A point $X$ contributes to the term of $D$ and $m$ only if $D\subseteq T(X)$ has codimension $m$ in $T(X)$. If $t=\dim T(X)\le k$, the number of such $D$ is the Gaussian binomial coefficient $\binom tm_2\le2^{m(t-m)}/\prod_{i\ge1}(1-2^{-i})\le4\cdot2^{mk}$, since $\prod_{i\ge1}(1-2^{-i})\ge\frac12\cdot\frac34\cdot(1-\sum_{i\ge3}2^{-i})=\frac9{32}>\frac14$. As $2^k\varpi_1\le e^{n(\delta\log2-\varepsilon^2/2)}\le e^{-\varepsilon^2n/3}$ by~\eqref{eq:params},
+\begin{equation}\label{eq:leak}
+ \sum_D\sum_A\|E_A(\mathsf b_Df)_A\|^2\le4\sum_{m\ge1}e^{-\varepsilon^2nm/3}\|f\|^2\le8e^{-\varepsilon^2n/3}\|f\|^2 .
+\end{equation}
+
+\begin{proof}[Proof of Proposition~\ref{prop:energy}]
+Insert~\eqref{eq:bad}, \eqref{eq:good} and~\eqref{eq:leak} into~\eqref{eq:split}:
+\[
+ \mathcal E(f)\ge k\|\mathsf af\|^2+\frac k2\sum_D\|\mathsf b_Df\|^2-4ke^{-\varepsilon^2n/3}\|f\|^2-\frac{\pi^2}{8\varepsilon^2n}\|f\|^2\ge\Big(\frac k2-4ke^{-\varepsilon^2n/3}-\frac{\pi^2}{8\varepsilon^2n}\Big)\|f\|^2,
+\]
+which is at least $\frac k3\|f\|^2$ for $k\ge1$ and large $n$.
+\end{proof}
+
+\section{Levels and restriction}\label{sec:levels}
+
+For $0\le j\le n$ the group $G$ acts on $L^2(F_j)$ by $(g\cdot\phi)(X)=\phi(g^{-1}X)$. For an irreducible complex representation $\rho$ of $G$, its \emph{level} $\ell(\rho)$ is the least $j$ with $\rho\subset L^2(F_j)$. Let $\mu$ be the uniform measure on $\{T_{ab}\}$, $\hat\rho(\mu)=\sum_s\mu(s)\rho(s)$ (self-adjoint, since the generators are involutions) and $\gamma(\rho)=1-\lambda_{\max}(\hat\rho(\mu))$. Since $P$ acts on $L^2(F_j)$ as $\sum_s\mu(s)(s\,\cdot)$, $P$ acts on every subrepresentation of $L^2(F_j)$ isomorphic to $\rho$ as $\hat\rho(\mu)$.
+
+\begin{lemma}\label{lem:level}
+\begin{enumerate}
+\item[(a)] If $\rho\subset L^2(F_j)$ and $j\le j'\le n$ then $\rho\subset L^2(F_{j'})$. Every $\rho$ has a level, at most $n$, and $\ell(\rho)=0$ only for the trivial representation.
+\item[(b)] $\ell(\rho)\le j$ if and only if $\rho$ occurs in $L^2((\mathbb F_2^n)^j)$, the $j$-fold tensor power of the permutation representation on $\mathbb F_2^n$. Thus $\ell(\rho)$ is the true level of~\cite[Definition~3.2]{GLT20} and the strict tensor rank of~\cite[Definition~1.2.2]{GH21}.
+\item[(c)] $\sum_{\ell(\rho)=j}\dim\rho\le|F_j|\le2^{nj}$.
+\end{enumerate}
+\end{lemma}
+
+Part~(a) and the identification in~(b) are also in~\cite[Corollary~3.1, Definition~3.2]{GLT20} and~\cite[Proposition~1.2.1, Definition~1.2.2]{GH21}; we include the short proof for completeness.
+
+\begin{proof}
+(a) Pullback along the surjective equivariant map $F_{j'}\to F_j$ that keeps the first $j$ columns embeds $L^2(F_j)$ into $L^2(F_{j'})$. $L^2(F_n)$ is the regular representation, and $L^2(F_0)$ is trivial. (b) A $G$-orbit of a tuple $(w_1,\dots,w_j)$ of rank $s$ is isomorphic to $F_s$: choose indices $i_1,\dots,i_s$ with $w_{i_1},\dots,w_{i_s}$ a basis of the span; the other entries are fixed combinations of these, so keeping these entries is an injective equivariant map onto $F_s$. Hence $L^2((\mathbb F_2^n)^j)$ is a sum of copies of $L^2(F_s)$, $s\le j$, and contains $L^2(F_j)$; combine with (a). The character of $L^2((\mathbb F_2^n)^j)$ is $\tau_n^j$ with $\tau_n(g)=2^{\dim\ker(g-1)}$, which is the character used in~\cite[Definition~3.2]{GLT20}, and $L^2((\mathbb F_2^n)^j)=\omega^{\otimes j}$ in the notation of~\cite[Section~1.2]{GH21}. (c) Inequivalent irreducible subrepresentations of $L^2(F_j)$ are linearly independent.
+\end{proof}
+
+\begin{lemma}\label{lem:lowlevel}
+Let $n\ge N$ and $1\le\ell(\rho)\le\delta n$, with $N,\delta$ from Proposition~\ref{prop:energy}. Then $\gamma(\rho)\ge\ell(\rho)/(3n)$.
+\end{lemma}
+
+\begin{proof}
+Let $k=\ell(\rho)$ and let $R\subset L^2(F_k)$ be a copy of $\rho$. For a proper subspace $U\subset\mathbb F_2^k$ of dimension $j<k$ with basis $u_1,\dots,u_j$, the map $X\mapsto(Xu_1,\dots,Xu_j)$ from $F_k$ onto $F_j$ is equivariant, so $\mathcal W_U\cong L^2(F_j)$ contains no copy of $\rho$. Hence $\mathcal W_{<k}$, a sum of such representations, has no $\rho$-isotypic part, and $R\perp\mathcal W_{<k}$, that is $R\subseteq V_k$. Proposition~\ref{prop:energy} gives $\langle f,(I-P_k)f\rangle\ge\frac k{3n}\|f\|^2$ on $R$, on which $P_k$ acts as $\hat\rho(\mu)$.
+\end{proof}
+
+For $1\le i\le n$ let $K_i=\{g\in G:ge_i=e_i,\ e_i^{\mathsf T}g=e_i^{\mathsf T}\}$; it acts on $E_i=\mathrm{span}\{e_c:c\ne i\}$ and is isomorphic to $\mathrm{GL}(n-1,2)$, the isomorphism carrying $\{T_{ab}:a,b\ne i\}$ to the row additions of $\mathrm{GL}(n-1,2)$. Levels of representations of $K_i$ are taken with respect to frames in $E_i$.
+
+\begin{lemma}\label{lem:average}
+$P=\frac1n\sum_{i=1}^nP_{K_i}$, where $P_{K_i}$ is the uniform average of $T_{ab}$ over ordered pairs $a\ne b$ in $\{1,\dots,n\}\setminus\{i\}$.
+\end{lemma}
+
+\begin{proof}
+Each $T_{ab}$ occurs in $P_{K_i}$ exactly for the $n-2$ indices $i\notin\{a,b\}$, with weight $\frac1{(n-1)(n-2)}$; and $\frac1n\cdot\frac{n-2}{(n-1)(n-2)}=\frac1{n(n-1)}$.
+\end{proof}
+
+\begin{lemma}\label{lem:restriction}
+Let $\rho$ be an irreducible representation of $G$ and $\sigma$ an irreducible constituent of $\rho|_{K_i}$ of level $j$. Then $\ell(\rho)\le j+2$.
+\end{lemma}
+
+\begin{proof}
+By Frobenius reciprocity $\rho\subset\mathrm{Ind}_{K_i}^G\sigma\subset\mathrm{Ind}_{K_i}^GL^2(F_j(E_i))$. The group $G$ acts transitively on $\{(x,y)\in\mathbb F_2^n\times(\mathbb F_2^n)^*:y(x)=1\}$ by $g(x,y)=(gx,y\circ g^{-1})$, and the stabilizer of $(e_i,e_i^*)$ is $K_i$. Hence $\mathrm{Ind}_{K_i}^GL^2(F_j(E_i))$ is the permutation representation on
+\[
+ \Omega'=\{(x,y,v_1,\dots,v_j):y(x)=1,\ v_1,\dots,v_j\text{ independent in }\ker y\},
+\]
+via $[g,w]\mapsto(ge_i,e_i^*\circ g^{-1},gw)$. Extending by zero embeds $L^2(\Omega')$ equivariantly into the functions of $(x,y,v)\in\mathbb F_2^n\times(\mathbb F_2^n)^*\times(\mathbb F_2^n)^j$. The Fourier transform in $y$, $\hat F(x,z,v)=\sum_yF(x,y,v)(-1)^{y(z)}$, is invertible and satisfies $\widehat{g\cdot F}(x,z,v)=\hat F(g^{-1}x,g^{-1}z,g^{-1}v)$, so it is an isomorphism onto $L^2((\mathbb F_2^n)^{j+2})$ with the diagonal action. By Lemma~\ref{lem:level}(b), $\ell(\rho)\le j+2$.
+\end{proof}
+
+\begin{proposition}\label{prop:uniform}
+There are absolute constants $N_0$ and $g_*>0$ such that for all $n\ge N_0$ every irreducible $\rho$ of $\mathrm{GL}(n,2)$ with $\ell(\rho)>\delta n$ satisfies $\gamma(\rho)\ge g_*$.
+\end{proposition}
+
+\begin{proof}
+Choose $N_0\ge N+1$ with $\delta N_0\ge6$. The walk on $\mathrm{GL}(N_0,2)$ is irreducible, so the eigenvalue $1$ of $P$ is simple and $\gamma(\rho)>0$ for every nontrivial $\rho$ of $\mathrm{GL}(N_0,2)$. Let $g_*$ be the minimum of $\delta/6$ and these finitely many gaps. We prove the claim by induction on $n\ge N_0$; for $n=N_0$ it holds because $\ell(\rho)>\delta N_0>0$ forces $\rho$ nontrivial. Let $n>N_0$ and $\ell(\rho)>\delta n$. Every constituent $\sigma$ of $\rho|_{K_i}$ has level $j\ge\ell(\rho)-2>\delta n-2\ge4$ by Lemma~\ref{lem:restriction}. If $j>\delta(n-1)$, the induction hypothesis in dimension $n-1\ge N_0$ gives $\gamma(\sigma)\ge g_*$. Otherwise $1\le j\le\delta(n-1)$ and $n-1\ge N$, so Lemma~\ref{lem:lowlevel} in dimension $n-1$ gives
+\[
+ \gamma(\sigma)\ge\frac j{3(n-1)}>\frac{\delta n-2}{3(n-1)}\ge\frac\delta6,
+\]
+where the last inequality is $\delta(n+1)\ge4$. Hence $\rho(\mu_{K_i})\le(1-g_*)I$ for each $i$, and by Lemma~\ref{lem:average} $\hat\rho(\mu)=\frac1n\sum_i\rho(\mu_{K_i})\le(1-g_*)I$.
+\end{proof}
+
+\begin{lemma}\label{lem:negative}
+Let $n\ge3$. In every unitary representation $\varrho$ of $G$, $\langle f,\varrho(\mu)f\rangle\ge-\frac{23}{25}\|f\|^2$.
+\end{lemma}
+
+\begin{proof}
+For distinct $i,j,k$ let $g_A=I+E_{ij}$, $g_B=I+E_{jk}$, $g_C=I+E_{ik}$. With $\mathcal N=E_{ij}+E_{jk}+E_{ik}$ one has $\mathcal N^2=E_{ik}$, so $(g_Ag_B)^2=(I+\mathcal N)^2=I+E_{ik}=g_C$ over $\mathbb F_2$, and $g_Ag_Bg_Ag_Bg_C=I$. Write $g_1,\dots,g_5$ for $g_A,g_B,g_A,g_B,g_C$ and $\Pi_m=\varrho(g_1\cdots g_m)$. For a unit vector $f$,
+\[
+ 2f=f+\Pi_5f=\sum_{m=1}^5(-1)^{m-1}\Pi_{m-1}\big(f+\varrho(g_m)f\big),
+\]
+so $2\le\sum_m\|f+\varrho(g_m)f\|$ and $4\le5\sum_m\|f+\varrho(g_m)f\|^2=5\sum_m(2+2\langle f,\varrho(g_m)f\rangle)$. Average over the uniformly random ordered triple $(i,j,k)$: each of $g_A,g_B,g_C$ is then a uniform row addition, so $4\le50(1+\langle f,\varrho(\mu)f\rangle)$.
+\end{proof}
+
+This is the odd-cycle argument for the smallest eigenvalue~\cite[Proposition~2]{DS91}, \cite[p.~702]{DSC93}, in the form given for random walks on groups in~\cite[Theorem~3 and Corollary~2]{DSC93b}, applied to the relation $g_Ag_Bg_Ag_Bg_C=I$.
+
+\section{Proofs of the theorem and the corollaries}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $n\ge N_0$. By symmetry and transitivity, $d_2(t)^2=|G|P^{2t}(x,x)-1=\operatorname{tr}P^{2t}-1$, and the left regular representation contains each $\rho$ with multiplicity $\dim\rho$, so
+\[
+ d_2(t)^2=\sum_{\rho\ne1}\dim\rho\,\operatorname{tr}\hat\rho(\mu)^{2t}\le\sum_{\rho\ne1}(\dim\rho)^2\Big[\max(0,1-\gamma(\rho))^{2t}+(23/25)^{2t}\Big],
+\]
+since every eigenvalue of $\hat\rho(\mu)$ lies in $[-\frac{23}{25},1-\gamma(\rho)]$ by Lemma~\ref{lem:negative}. Group by level. By Lemma~\ref{lem:level}(c), $\sum_{\ell(\rho)=j}(\dim\rho)^2\le2^{2nj}$; Lemma~\ref{lem:lowlevel} handles $1\le j\le\delta n$, Proposition~\ref{prop:uniform} handles the rest, and $\sum_\rho(\dim\rho)^2=|G|\le2^{n^2}$. Thus
+\[
+ d_2(t)^2\le\sum_{j\ge1}e^{2nj\log2-2tj/(3n)}+2^{n^2}e^{-2g_*t}+2^{n^2}(23/25)^{2t}.
+\]
+Let $C=\max\{11,(1+\log2)/(2g_*)\}$ and $t\ge Cn^2$. The first sum is at most $\sum_je^{-nj(8/3-2\log2)}\le2e^{-n}$, the second term is at most $e^{-n^2}$, and the third is at most $e^{n^2(\log2-22\log(25/23))}\le e^{-n^2}$. Hence $d_2(t)^2\le3e^{-n}\le e^{-n/2}$ for $n\ge N_0$: the theorem holds with $c=\frac12$ and $n_0=\max(N_0,\lceil1/(3g_*)\rceil)$ (the second entry is used in Remark~\ref{rem:relax}).
+\end{proof}
+
+\begin{remark}\label{rem:relax}
+The proof shows that for $n\ge n_0$ every eigenvalue $\lambda\ne1$ of $P$ satisfies $|\lambda|\le1-\frac1{3n}$: positive eigenvalues by Lemma~\ref{lem:lowlevel} and Proposition~\ref{prop:uniform}, negative ones by Lemma~\ref{lem:negative}. This recovers, for large $n$, the upper bound $O(n)$ on the relaxation time that follows from Kassabov's work~\cite{Kas05}; Kassabov's estimate is not used in the proofs. The constants $N_0$, $g_*$ and $C$ are not explicit: $g_*$ is the minimum of $\delta/6$ and the spectral gap at the single dimension $N_0\ge6/\delta=9.6\cdot10^{10}$, which is positive by irreducibility. Since every fixed $n$ has $\max_{\lambda\ne1}|\lambda|<1$, enlarging $C$ makes Theorem~\ref{thm:main} hold for all $n\ge3$.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{cor:main}]
+(a) $2d_{\mathrm{TV}}=d_1\le d_2$. (b) The upper bound is Theorem~\ref{thm:main}. For the lower bound start at $I$ and let $\mathcal C=\{X:Xe_1=e_1\}$, of stationary mass $\pi(\mathcal C)=1/(2^n-1)$. Column $1$ of $X_t$ changes only when row $1$ is the donor (before that, column $1$ is $e_1$), so $P^t(I,\mathcal C)\ge(1-\frac1n)^t\ge e^{-t/(n-1)}$. By the Cauchy--Schwarz inequality, $P^t(I,\mathcal C)-\pi(\mathcal C)\le d_2(t)\pi(\mathcal C)^{1/2}$, so
+\[
+ d_2(t)\ge\big(e^{-t/(n-1)}-2^{1-n}\big)2^{(n-1)/2},
+\]
+which tends to infinity for $t\le(\frac12\log2-\eta)n^2$, since $n^2/(n-1)\le n+2$. (c) Starting at $I$, the matrix $X_t=g_t\cdots g_1$ is reduced to $I$ by the $t$ row operations $g_t,\dots,g_1$. By~\cite[Theorem~1.1]{Chr14}, applied with $q=2$ and a fixed $\alpha_0<1-\varepsilon$, for $t\le(1-\eta)n^2/\log_2n$ and $n$ large at most $\alpha_0|G|$ matrices can be reduced to $I$ with $t$ row operations; the support of $P^t(I,\cdot)$ is a test set showing $d_{\mathrm{TV}}(t)\ge1-\alpha_0>\varepsilon$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:cutoff}]
+We follow the proof of~\cite[Theorem~3.3]{CSC08}. Let $n\ge n_0$, let $\lambda_*\le1-\frac1{3n}\le e^{-1/(3n)}$ be the largest modulus of an eigenvalue $\ne1$ of $P$ (Remark~\ref{rem:relax}), $h_t=P^t(I,\cdot)/\pi$ and $\Pi$ the projection onto constants. Reversibility gives $h_{t+s}=P^sh_t$, so $h_{t+s}-1=(P^s-\Pi)(h_t-1)$. On $L^1(\pi)$ and $L^\infty(\pi)$ the operator $P^s-\Pi$ has norm at most $2$, and on $L^2(\pi)$ norm $\lambda_*^s$. For $1<p<\infty$ the Riesz--Thorin theorem gives norm at most $2^{1-\theta_p}\lambda_*^{s\theta_p}$ on $L^p(\pi)$, so $d_p(t+s)\le2e^{-s\theta_p/(3n)}d_p(t)$, which is at most $\varepsilon'$ when $d_p(t)\le\varepsilon$ and $s\ge3n\log(2\varepsilon/\varepsilon')/\theta_p$. For $p=\infty$, $P^{2t}(I,y)/\pi(y)-1=\sum_z\pi(z)(h_t(z)-1)(P^t(y,z)/\pi(z)-1)$, and the Cauchy--Schwarz inequality with equality at $y=I$ gives $d_\infty(2t)=d_2(t)^2$, as in~\cite[Section~5.3]{CSC08}; also $d_\infty$ is nonincreasing. If $T=t_\infty(\varepsilon)$ and $t_0=\lceil T/2\rceil$, then $d_2(t_0)\le\sqrt\varepsilon$, so $d_2(t_0+s)\le\sqrt{\varepsilon'}$ for $s=\lceil\frac32n\log(\varepsilon/\varepsilon')\rceil$, and $t_\infty(\varepsilon')\le2(t_0+s)\le T+1+2s$. The upper bound $t_p(\varepsilon)\le2\lceil Cn^2\rceil$ follows from $d_p\le d_\infty$ and $d_\infty(2t)=d_2(t)^2$. For the lower bound, H\"older's inequality gives $P^t(I,\mathcal C)-\pi(\mathcal C)\le d_p(t)\pi(\mathcal C)^{1-1/p}$, hence $d_p(t)\ge(e^{-t/(n-1)}-2^{1-n})2^{(n-1)(1-1/p)}\to\infty$ for $t\le((1-\frac1p)\log2-\eta)n^2$. Since the window is $O_p(n)=o(n^2)$, $t_p(\varepsilon')/t_p(\varepsilon)\to1$, which is cutoff.
+\end{proof}
+
+\section{Checks in small dimensions}\label{sec:numerics}
+
+\begin{remark}\label{rem:small}
+The program \texttt{code/gl\_small.py} (output \texttt{data/gl\_small.txt}) enumerates $\mathrm{GL}(3,2)$ and $\mathrm{GL}(4,2)$, of orders $168$ and $20160$. It confirms $(g_Ag_B)^2=g_C$ and $g_Ag_Bg_Ag_Bg_C=I$ of Lemma~\ref{lem:negative} for every ordered triple (written $ABAB=C$ and $ABABC=I$ in the output). The smallest eigenvalue of $P$ is $-2/3$ for $n=3$ and $-0.601416$ for $n=4$, both above $-23/25$; the second largest is $0.735702$ and $0.814333$. With exact integer path counts it computes $d_{\mathrm{TV}}(t)$ from the identity; the first times with $d_{\mathrm{TV}}(t)$ at most $\frac12,\frac14,\frac1{10},\frac1{100}$ are $4,6,9,16$ for $n=3$ and $8,11,16,27$ for $n=4$.
+\end{remark}
+
+\begin{remark}\label{rem:vk}
+The program \texttt{code/vk\_energy.py}, with output in \texttt{data/vk\_energy.tsv}, computes the minimum of $\mathcal E(f)/\|f\|^2$ over nonzero $f\in V_k$ by projecting out an orthonormal basis of $\mathcal W_{<k}$ obtained by pivoted QR from the indicators of the values of $X|_U$ over the hyperplanes $U$. For $k=1$ and $3\le n\le12$ the minimum lies between $0.693$ and $0.793$; for $k=2$ and $n=3,\dots,8$ it is $1.5000$, $1.1088$, $1.1630$, $1.2167$, $1.2698$, $1.3219$; for $(n,k)=(4,3)$ it is $2.0000$. All exceed $k/3$, although Proposition~\ref{prop:energy} is asserted only for large $n$ and $k\le\delta n$, a range these sizes do not reach.
+\end{remark}
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item \emph{The order of the total variation mixing time.} Is $t_{\mathrm{mix}}(\frac14)$ of order $n^2$, or $o(n^2)$? Corollary~\ref{cor:main}(c) leaves a factor $\log n$. The upper bound passes through $L^2$, and Corollary~\ref{cor:main}(b) shows that no $L^2$ argument can go below $\frac12(\log2)n^2$: the event $\{Xe_1=e_1\}$ keeps the $L^2$ distance large up to that time, whereas the first column alone has total variation cutoff at $\frac32n\log n$~\cite{BHP18}. The lower bound only uses that the support of $P^t(I,\cdot)$ is small. Counting cannot do better: by the striped elimination algorithm of~\cite[Section~3.1]{AHM07}, every matrix is a product of $(1+o(1))n^2/\log_2n$ elementary row operations; the row interchanges in such a product can be collected into one permutation matrix without increasing the number of the other operations~\cite[Section~2]{Chr14}, over $\mathbb F_2$ a row swap costs three row additions and there are no nontrivial scalings, and the relations $T_{ab}^2=I$ and $g_Ag_Bg_Ag_Bg_C=I$ of Lemma~\ref{lem:negative} lengthen a word by $2$ and by $5$, hence by any integer at least $4$. So the support of $P^t(I,\cdot)$ is all of $G$ for $t\ge(1+o(1))n^2/\log_2n$. A better lower bound needs a statistic that detects non-uniformity of a law with full support.
+
+\item \emph{Total variation cutoff.} Does the walk have cutoff in total variation, as asked by Ben-Hamou~\cite[Section~2]{BH25}? The proof of Corollary~\ref{cor:cutoff} rests on the interpolation exponent $\theta_p=\min(2/p,2-2/p)$, which tends to $0$ as $p\downarrow1$, so the window bound $3n\log(2\varepsilon/\varepsilon')/\theta_p$ degenerates in total variation. The product condition itself holds in total variation, since $t_{\mathrm{mix}}(\frac14)\ge(1-o(1))n^2/\log_2n$ while the absolute spectral gap is at least $1/(3n)$ (Remark~\ref{rem:relax}); but for $p=1$ the product condition does not imply cutoff in general~\cite[Remark~3.9]{CSC08}, so a total variation cutoff needs information beyond the spectrum.
+
+\item \emph{The location of the $L^2$ transition.} Corollaries~\ref{cor:main}(b) and~\ref{cor:cutoff} give cutoff in $L^2$ at a time $t_2$ with $\frac12(\log2-o(1))n^2\le t_2\le Cn^2$. Does $t_2/n^2$ converge, and to what? The method breaks down at the trace bound: it uses the crude count $\sum_{\ell(\rho)=j}(\dim\rho)^2\le2^{2nj}$ and the eigenvalue bound $1-j/(3n)$ for level $j$, and it bounds all levels above $\delta n$ by an unquantified gap $g_*$. Locating $t_2$ needs the top eigenvalue of $\hat\rho(\mu)$ to leading order in each level, for levels proportional to $n$, together with sharp degree bounds such as those of~\cite[Theorem~1.1]{GLT20}.
+
+\item \emph{Energy at all levels and explicit constants.} Does $\mathcal E(f)\ge ck\|f\|^2$ hold for all $1\le k\le n$ and $f\in V_k$, with an absolute $c>0$? Proposition~\ref{prop:energy} needs $k\le\delta n$ with $\delta=\varepsilon^3/16$ because of~\eqref{eq:bad}: a piece with a parity of intermediate weight has energy only about $c_\varepsilon n=\varepsilon^3n/8$ per unit mass by~\eqref{eq:vh}, and this must exceed $k$. The other two uses of $k\le\delta n$ are weaker: the localization error $2L^2/n$ with $L=\frac4\varepsilon(k+10\log n)$ needs $k$ small compared with $\varepsilon\sqrt{c_\varepsilon}\,n$, and the leakage estimate needs $2^{k+1}B_{n,k}e^{-2\varepsilon^2n}<1$, which fails once $k/n$ exceeds a constant of order $\varepsilon^2/\log(1/\varepsilon)$. Above $\delta n$ the induction of Proposition~\ref{prop:uniform} gives only a non-explicit gap, so $C$ is not explicit. An explicit (but enormous) $C$ could be obtained by replacing irreducibility at the base dimension $N_0$ with the quantitative bound $\Var_\pi(f)\le4(31\sqrt n+700)^2\mathcal E_P(f,f)$ that Ben-Hamou derives from Kassabov's work~\cite[Section~3]{BH25} and by writing out each ``large $n$'' step; the program \texttt{code/quadratic\_constants.py} (output \texttt{data/quadratic\_constants.txt}) checks the main rational inequalities for one such choice ($\varepsilon=10^{-3}$, $\delta=10^{-12}$, $N_0=10^{18}$, $C=10^{22}$), but the complete bookkeeping is not part of this paper. A bound of the form $ck$ for all $k$ would remove the induction and give $C$ of moderate size.
+
+\item \emph{Other fields.} Does the analogous walk on $\mathrm{SL}_n(\mathbb F_p)$, which adds a row or its negative to another row, mix in $O_p(n^2)$ steps? The best bound known is $O(n^2p^2(\log n+\log\log p))$~\cite{BHO26}. The argument of Lemma~\ref{lem:negative} needs only a relation of odd length among the generators, and the commutator relation $(I+E_{ij})(I+E_{jk})(I-E_{ij})(I-E_{jk})=I+E_{ik}$ supplies one; Lemmas~\ref{lem:average} and~\ref{lem:restriction} use only the coordinate structure and Fourier analysis on $\mathbb F_p^n$. The method breaks down in Section~\ref{sec:energy}, which uses $p=2$ in the dichotomy between small and balanced parity columns, in the binary layers of Lemma~\ref{lem:layers} (a move changes one coordinate of a parity column between two values), and in the $\pm1$ characters of the vertical part; over $\mathbb F_p$ the Hamming weight of a parity column must be replaced by the empirical distribution of its entries.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The programs of Remarks~\ref{rem:params}, \ref{rem:small} and~\ref{rem:vk} and of the fourth open problem, which check the parameter inequalities, the small-dimension spectra and total variation distances, the energies on $V_k$ and the rational inequalities for explicit constants, are in the directory \texttt{code/} accompanying this paper, and their outputs are in \texttt{data/}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorem~\ref{thm:main}, the corollaries, the propositions and lemmas, and the program \texttt{quadratic\_constants.py} were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently, and an agent running Anthropic's Claude wrote the text and the other programs in \texttt{code/}. No proof assistant was used. The question is due to Levin and Peres~\cite{LP17}; the bound $O(n^2\log n)$ and the quoted gap estimate to Ben-Hamou~\cite{BH25}, building on Kassabov~\cite{Kas05}; the counting lower bound to Christofides~\cite{Chr14}; the notions of level and tensor rank to Guralnick, Larsen and Tiep~\cite{GLT20} and to Gurevich and Howe~\cite{GH21}; the IMS localization formula to the authors credited in~\cite[Section~3]{CFKS87}; and the concentration inequality to Hoeffding~\cite{Hoe63}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{AHM07}
+D.~Andr\'en, L.~Hellstr\"om and K.~Markstr\"om,
+\emph{On the complexity of matrix reduction over finite fields},
+Adv.\ in Appl.\ Math.\ \textbf{39} (2007), 428--452. \url{https://doi.org/10.1016/j.aam.2006.08.008}
+
+\bibitem{BH25}
+A.~Ben-Hamou,
+\emph{Mixing time of a matrix random walk generated by elementary transvections},
+Electron.\ Commun.\ Probab.\ \textbf{30} (2025), 1--5. \url{https://doi.org/10.1214/25-ECP727}; arXiv:2503.08185v2.
+
+\bibitem{BHO26}
+A.~Ben-Hamou and S.~Overgaard,
+\emph{Mixing time of the tranvection [sic] walk on $\mathrm{SL}_n(\mathbb Z_p)$},
+preprint, 2026, arXiv:2610.25449v1.
+
+\bibitem{BHP18}
+A.~Ben-Hamou and Y.~Peres,
+\emph{Cutoff for a stratified random walk on the hypercube},
+Electron.\ Commun.\ Probab.\ \textbf{23} (2018), paper no.~31, 1--10. \url{https://doi.org/10.1214/18-ECP132}
+
+\bibitem{BJN26}
+M.~Braverman, A.~Jain and S.~Newman,
+\emph{Optimal marginal mixing for transvection-based trapdoored matrices over large fields},
+preprint, 2026, arXiv:2611.05573v1.
+
+\bibitem{Chr14}
+D.~Christofides,
+\emph{The asymptotic complexity of matrix reduction over finite fields},
+preprint, 2014, arXiv:1406.5826v1.
+
+\bibitem{CFKS87}
+H.~L.~Cycon, R.~G.~Froese, W.~Kirsch and B.~Simon,
+\emph{Schr\"odinger Operators, with Application to Quantum Mechanics and Global Geometry},
+Texts and Monographs in Physics, Springer, Berlin, 1987. \url{https://doi.org/10.1007/978-3-540-77522-5}
+
+\bibitem{CSC08}
+G.-Y.~Chen and L.~Saloff-Coste,
+\emph{The cutoff phenomenon for ergodic Markov processes},
+Electron.\ J.\ Probab.\ \textbf{13} (2008), 26--78. \url{https://doi.org/10.1214/EJP.v13-474}
+
+\bibitem{DS91}
+P.~Diaconis and D.~Stroock,
+\emph{Geometric bounds for eigenvalues of Markov chains},
+Ann.\ Appl.\ Probab.\ \textbf{1} (1991), 36--61. \url{https://doi.org/10.1214/aoap/1177005980}
+
+\bibitem{DSC93}
+P.~Diaconis and L.~Saloff-Coste,
+\emph{Comparison theorems for reversible Markov chains},
+Ann.\ Appl.\ Probab.\ \textbf{3} (1993), 696--730. \url{https://doi.org/10.1214/aoap/1177005359}
+
+\bibitem{DSC93b}
+P.~Diaconis and L.~Saloff-Coste,
+\emph{Comparison techniques for random walk on finite groups},
+Ann.\ Probab.\ \textbf{21} (1993), 2131--2156. \url{https://doi.org/10.1214/aop/1176989013}
+
+\bibitem{DSC96}
+P.~Diaconis and L.~Saloff-Coste,
+\emph{Walks on generating sets of abelian groups},
+Probab.\ Theory Related Fields \textbf{105} (1996), 393--421. \url{https://doi.org/10.1007/BF01192214}
+
+\bibitem{GH21}
+S.~Gurevich and R.~Howe,
+\emph{Harmonic analysis on $\mathrm{GL}_n$ over finite fields},
+Pure Appl.\ Math.\ Q.\ \textbf{17} (2021), 1387--1463. \url{https://doi.org/10.4310/pamq.2021.v17.n4.a7}; results are cited with the numbering of arXiv:2105.12369v1.
+
+\bibitem{GLT20}
+R.~M.~Guralnick, M.~Larsen and P.~H.~Tiep,
+\emph{Character levels and character bounds},
+Forum Math.\ Pi \textbf{8} (2020), e2. \url{https://doi.org/10.1017/fmp.2019.9}; results are cited with the numbering of arXiv:1708.03844v1.
+
+\bibitem{Hil92}
+M.~Hildebrand,
+\emph{Generating random elements in $\mathrm{SL}_n(\mathbb F_q)$ by random transvections},
+J.\ Algebraic Combin.\ \textbf{1} (1992), 133--150. \url{https://doi.org/10.1023/A:1022472220105}
+
+\bibitem{Hoe63}
+W.~Hoeffding,
+\emph{Probability inequalities for sums of bounded random variables},
+J.\ Amer.\ Statist.\ Assoc.\ \textbf{58} (1963), 13--30. \url{https://doi.org/10.1080/01621459.1963.10500830}
+
+\bibitem{Kas05}
+M.~Kassabov,
+\emph{Kazhdan constants for $\mathrm{SL}_n(\mathbb Z)$},
+Internat.\ J.\ Algebra Comput.\ \textbf{15} (2005), 971--995. \url{https://doi.org/10.1142/S0218196705002712}
+
+\bibitem{LP17}
+D.~A.~Levin and Y.~Peres,
+\emph{Markov Chains and Mixing Times}, second edition, with contributions by E.~L.~Wilmer,
+American Mathematical Society, Providence, RI, 2017.
+
+\bibitem{PS26}
+N.~Pillai and A.~Smith,
+\emph{Mixing on $k$ columns of the transvection walk},
+preprint, 2026, arXiv:2605.27212v1.
+
+\bibitem{Wan26}
+X.~Wang,
+\emph{The asymptotically sharp logarithmic Sobolev constant for the all-transvection walk on $\mathrm{GL}_n(\mathbb F_2)$},
+preprint, 2026, arXiv:2611.41115v1.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}

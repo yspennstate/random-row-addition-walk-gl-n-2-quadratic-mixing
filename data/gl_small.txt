@@ -1,0 +1,8 @@
+n=3: ordered triples checked 6, failures of ABAB=C and ABABC=I: 0
+n=3: |GL(n,2)|=168, second largest eigenvalue 0.735702260396, smallest eigenvalue -0.666666666667 (>= -23/25 = -0.92: True)
+n=3: first time with d_TV <= 1/2, 1/4, 1/10, 1/100 from the identity: 4, 6, 9, 16
+n=3: d_TV(t) for t=0..16: 0.994048 0.964286 0.851190 0.569444 0.408069 0.319224 0.207709 0.171933 0.109426 0.091561 0.059229 0.048994 0.032128 0.026199 0.017571 0.014027 0.009590
+n=4: ordered triples checked 24, failures of ABAB=C and ABABC=I: 0
+n=4: |GL(n,2)|=20160, second largest eigenvalue 0.814333489388, smallest eigenvalue -0.601415880502 (>= -23/25 = -0.92: True)
+n=4: first time with d_TV <= 1/2, 1/4, 1/10, 1/100 from the identity: 8, 11, 16, 27
+n=4: d_TV(t) for t=0..27: 0.999950 0.999405 0.995188 0.968948 0.867510 0.703175 0.602310 0.512772 0.422524 0.355638 0.292142 0.242507 0.198524 0.163681 0.133996 0.110049 0.089988 0.073684 0.060189 0.049186 0.040142 0.032769 0.026733 0.021809 0.017784 0.014501 0.011820 0.009634

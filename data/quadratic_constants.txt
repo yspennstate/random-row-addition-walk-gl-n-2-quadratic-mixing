@@ -1,0 +1,7 @@
+all asserted rational inequalities hold (not a complete proof; see Open problem 4)
+epsilon 1/1000 delta 1/1000000000000 N0 1000000000000000000
+bad_witness_energy_over_n_lower 2.49e-10
+upper_bound_L_over_n 4.00168e-09
+localization_energy_loss_upper 2e-12
+uniform_large_level_gap_lower 1/10000000000000000000000
+candidate_C_for_quadratic_bound_not_proved 10000000000000000000000

@@ -1,0 +1,10 @@
+eps = 1/1000, delta = eps^3/16 = 1/16000000000
+6 eps < 1/2: ok
+1 - 4 eps - 4 sqrt(eps) > 1/2: ok (value 0.869509)
+1 - 12 eps > 1/2: ok
+delta + 64 delta^2/eps^2 < eps^3/8: ok
+h(delta) + 3 delta log 2 < eps^2/2: ok (lhs < 1.750e-09, rhs = 5.000e-07)
+4 delta / eps < 1: ok
+prod (1-2^-i) = 0.288788 > 9/32 > 1/4: ok
+small levels need C >= 3 log 2 + 3/2 = 3.5794; negative spectrum needs C >= (1+log 2)/(2 log(25/23)) = 10.1530
+delta * N0 >= 6 requires N0 >= 96000000000
